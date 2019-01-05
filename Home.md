@@ -13,3 +13,15 @@ The following variables are available to any scripting code:
 * (long) **FileNum**: a unique sequential number generated for each file matching the criteria.
 * (DateTime) **CreationTime**: the file creation date-time stamp.
 * (DateTime) **LastWriteTime**: the file last update date-time stamp.
+
+**IRenameFormatter Interface:**
+The MassFileRenamer library supports passing an implementation of IRenameFormatter to the constructor. This is a simple interface for handling the file rename data (old & new name). Typical uses include producing: DOS batch-files; shell scripts; and Powershell scripts. For this reason, all three of the aforementioned implementations are included. If you'd like to produce your own implementation, the interface is:
+
+    public interface IRenameFormatter {
+        string FormatHeader();     // for any file header, if needed
+        string FormatRename(OldAndNewNames rename);     // for detail lines
+        string FormatTrailer();    // for file trailer, if needed
+    }
+
+If null is passed as the IRenameFormatter, no disk file output will occur and RenameResults.NameChanges will contain the collection of file rename data.
+
