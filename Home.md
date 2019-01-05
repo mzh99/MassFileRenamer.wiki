@@ -20,14 +20,14 @@ The main workhorse in MassFileRenamer is the `ProcessFiles()` function which ret
 * `ErrorCount` - the number of errors received (up to a max set by the caller).
 * `ErrorMessages` - the error message(s) when ErrorCount is greater than zero.
 
-When using the second mode of operation (see next section), RenameResults will contain a collection of name-change data in `NameChanges`. Otherwise, a disk-based output is assumed.
+When using the second mode of operation (see next section), RenameResults will also contain a collection of name-change data in the property named `NameChanges`. Otherwise, a disk-based output is assumed.
 
 **Two modes of operation:**
 1. Output to disk using IRenameFormatter (see next section)
 2. Output to an in-memory collection. (IRenameFormatter is null)
 
 **IRenameFormatter Interface:**
-The MassFileRenamer library supports passing an implementation of `IRenameFormatter `to the constructor. This is a simple interface for handling the file rename data (old & new name). Typical uses include producing: DOS batch-files; shell scripts; and Powershell scripts. For this reason, all three of the aforementioned implementations are included. If null is passed as the `IRenameFormatter`, no disk file output will occur and `RenameResults.NameChange`s will contain the collection of file rename data.
+The MassFileRenamer library supports passing an implementation of `IRenameFormatter `to the constructor. This is a simple interface for handling the file rename data (old & new name). Typical uses include producing: DOS batch-files; shell scripts; and Powershell scripts. For this reason, all three of the aforementioned implementations are included. If null is passed as the `IRenameFormatter`, no disk file output will occur and `RenameResults.NameChanges` will contain the collection of file rename data.
 
 If you'd like to produce your own implementation, the interface is:
 
